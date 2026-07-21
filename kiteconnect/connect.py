@@ -119,11 +119,11 @@ class KiteConnect(object):
         "orders": "/orders",
         "trades": "/trades",
 
-        "order.info": "/orders/{order_id}",
-        "order.place": "/orders/{variety}",
-        "order.modify": "/orders/{variety}/{order_id}",
-        "order.cancel": "/orders/{variety}/{order_id}",
-        "order.trades": "/orders/{order_id}/trades",
+        "order.info": "/oms/orders/{order_id}",
+        "order.place": "/oms/orders/{variety}",
+        "order.modify": "/oms/orders/{variety}/{order_id}",
+        "order.cancel": "/oms/orders/{variety}/{order_id}",
+        "order.trades": "/oms/orders/{order_id}/trades",
 
         "portfolio.positions": "/portfolio/positions",
         "portfolio.holdings": "/portfolio/holdings",
@@ -145,11 +145,11 @@ class KiteConnect(object):
         "mf.holdings": "/mf/holdings",
         "mf.instruments": "/mf/instruments",
 
-        "market.instruments.all": "/instruments",
-        "market.instruments": "/instruments/{exchange}",
-        "market.margins": "/margins/{segment}",
-        "market.historical": "/instruments/historical/{instrument_token}/{interval}",
-        "market.trigger_range": "/instruments/trigger_range/{transaction_type}",
+        "market.instruments.all": "/oms/instruments",
+        "market.instruments": "/oms/instruments/{exchange}",
+        "market.margins": "/oms/margins/{segment}",
+        "market.historical": "/oms/instruments/historical/{instrument_token}/{interval}",
+        "market.trigger_range": "/oms/instruments/trigger_range/{transaction_type}",
 
         "market.quote": "/quote",
         "market.quote.ohlc": "/quote/ohlc",
@@ -163,9 +163,9 @@ class KiteConnect(object):
         "gtt.delete": "/gtt/triggers/{trigger_id}",
 
         # Margin computation endpoints
-        "order.margins": "/margins/orders",
-        "order.margins.basket": "/margins/basket",
-        "order.contract_note": "/charges/orders",
+        "order.margins": "/oms/margins/orders",
+        "order.margins.basket": "/oms/margins/basket",
+        "order.contract_note": "/oms/charges/orders",
     }
 
     def __init__(self,
@@ -939,10 +939,10 @@ class KiteConnect(object):
             "User-Agent": self._user_agent()
         }
 
-        if self.api_key and self.access_token:
+        if self.access_token:
             # set authorization header
-            auth_header = self.api_key + ":" + self.access_token
-            headers["Authorization"] = "token {}".format(auth_header)
+            # auth_header = self.api_key + ":" + self.access_token
+            headers["Authorization"] = "enctoken {}".format(self.access_token)
 
         if self.debug:
             log.debug("Request: {method} {url} {params} {headers}".format(method=method, url=url, params=params, headers=headers))
